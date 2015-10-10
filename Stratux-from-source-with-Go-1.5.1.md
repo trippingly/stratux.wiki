@@ -1,119 +1,24 @@
 ## Overview
-This is a slight adaptation from Steven Sokal's [great wiki guidance](https://github.com/ssokol/stratux/wiki/Compiling-Stratux-on-the-Raspberry-Pi-2) combined with Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) - please read those pages first, as this page is just my experience getting the two to work together. The goal is to start with a Stratux image file on the RPi2 SD card and get the Github Stratux source onto the RPi2 with the latest version of the Go language, so we can play around with up-to-the-moment builds of Stratux.
+This is a slight adaptation from Steven Sokol's [great wiki guidance](https://github.com/ssokol/stratux/wiki/Compiling-Stratux-on-the-Raspberry-Pi-2) combined with Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) - please read those pages first, as this page is just my experience getting the two to work together. The goal is to start with a Stratux image file on the RPi2 SD card and get the Github Stratux source onto the RPi2 with the latest version of the Go language, so we can play around with up-to-the-moment builds of Stratux.
+
+Note: Pretty much the only differences from Steve Sokol's page are: 1) this installs Golang version 1.5.1 instead of version 1.4.2, and 2) Golang ends up being installed into the user's home directory instead of into /usr/local.
 
 ## Starting configuration
-[Stratux image v0.3b2](https://github.com/cyoung/stratux/releases/tag/v0.3b2) installed on RPi2
-
-Ran `sudo apt-get update` and `sudo apt-get upgrade`
-
-Installed Golang 1.4.2 into /usr/local following Steven Sokal's instructions.
-
-Cloned Stratux to the RPi2 and installed Mercurial (covered in Steven's wiki)
+[Stratux image v0.4r2](https://github.com/cyoung/stratux/releases/tag/v0.4r2) installed on RPi2
 
 Logged into the RPi2 via an ethernet cable from laptop
 
+Ran `sudo apt-get update` and `sudo apt-get upgrade`
+
 ## Building Golang 1.5.1
 
-Verifying Golang 1.4.2 is active:
+Follow Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) with the following small modification: in Step 2, use `curl https://storage.googleapis.com/golang/go1.5.1.src.tar.gz | tar xz` to install version 1.5.1 instead of 1.5.
 
-    pi@raspberrypi ~ $ go version
-    go version go1.4.2 linux/arm
+In Step 4, feel free to use `env GO_TEST_TIMEOUT_SCALE=10 GOROOT_BOOTSTRAP=$HOME/go-linux-arm-bootstrap ./make.bash` as he suggests. `make.bash` doesn't run all the diagnostic tests that `all.bash` does, and finishes up sooner.
 
-Make sure gen_gdl90 is inactive (I don't know if this is necessary):
 
-    pi@raspberrypi ~/stratux $ top
+Cloned Stratux to the RPi2 and installed Mercurial (covered in Steven's wiki)
 
-    top - 17:21:19 up 9 min,  1 user,  load average: 2.57, 1.63, 0.82
-    Tasks:  89 total,   2 running,  87 sleeping,   0 stopped,   0 zombie
-    ...
-    
-     PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND           
-    2578 root      20   0  866m 7200 5604 S  86.8  0.8   1:55.07 gen_gdl90         
-    2704 pi        20   0  4684 2460 2116 R   0.7  0.3   0:00.12 top               
-    1566 root      20   0  1764 1236 1140 S   0.3  0.1   0:00.38 ifplugd           
-    ...     
-    
-    pi@raspberrypi ~/stratux $ sudo kill 2578
-    
-    pi@raspberrypi ~/stratux $ top
-    
-    top - 17:21:32 up 9 min,  1 user,  load average: 2.50, 1.64, 0.83
-    Tasks:  83 total,   1 running,  82 sleeping,   0 stopped,   0 zombie
-    ...
-    
-     PID USER      PR  NI  VIRT  RES  SHR S  %CPU %MEM    TIME+  COMMAND           
-    2709 pi        20   0  4680 2404 2080 R   6.1  0.3   0:00.03 top               
-    1 root      20   0  2156 1272 1168 S   0.0  0.1   0:00.79 init              
-    ...    
-
-Get the latest Golang source. (In Dave Cheney's post, the link is to Golang 1.5 - I loaded 1.5.1.) Note: the installation location Dave uses for 1.4.2 is different from what Steven uses, which is why I ended up modifying paths below.
-
-    pi@raspberrypi ~/stratux $ cd $HOME
-    
-    pi@raspberrypi ~ $ curl https://storage.googleapis.com/golang/go1.5.1.src.tar.gz | tar xz
-      % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                     Dload  Upload   Total   Spent    Left  Speed
-    100 11.4M  100 11.4M    0     0   585k      0  0:00:20  0:00:20 --:--:-- 1921k
-
-Following Dave Cheney's suggestions for the build:
-
-    pi@raspberrypi ~ $ ulimit -s
-    8192
-    
-    pi@raspberrypi ~ $ ulimit -s 1024
-    
-    pi@raspberrypi ~ $ ulimit -s
-    1024
-
-Building Go 1.5.1, bootstrapping with Go 1.4.2. This is where the Bootstrap path differs from Dave's instructions:
-
-    pi@raspberrypi ~ $ cd $HOME/go/src
-    
-    pi@raspberrypi ~/go/src $ env GO_TEST_TIMEOUT_SCALE=10 GOROOT_BOOTSTRAP=/usr/local/go ./make.bash
-    ##### Building Go bootstrap tool.
-    cmd/dist
-    
-    ##### Building Go toolchain using /usr/local/go.
-    ...
-    
-    ##### Building go_bootstrap for host, linux/arm.
-    ...
-    
-    ##### Building packages and commands for linux/arm.
-    ...
-    
-    
-    ---
-    Installed Go for linux/arm in /home/pi/go
-    Installed commands in /home/pi/go/bin
-
-The old version is still what the RPi2 is looking for...
-
-    pi@raspberrypi ~/go/src $ go version
-    go version go1.4.2 linux/arm
-
-    pi@raspberrypi ~/go/src $ cd ..
-    pi@raspberrypi ~/go $ ls
-    api      CONTRIBUTING.md  favicon.ico  misc     README.md   test
-    AUTHORS  CONTRIBUTORS     lib          PATENTS  robots.txt  VERSION
-    bin      doc              LICENSE      pkg      src
-    
-    pi@raspberrypi ~/go $ cd bin
-    
-    pi@raspberrypi ~/go/bin $ ls
-    go  gofmt
-
-But the new one is there:
-
-    pi@raspberrypi ~/go/bin $ ./go version
-    go version go1.5.1 linux/arm
-
-Cleaning up:
-
-    pi@raspberrypi ~/go/bin $ cd ~
-    
-    pi@raspberrypi ~ $ ls
-    go  go1.4.2.linux-arm~multiarch-armv7-1.tar.gz  stratux
     
     pi@raspberrypi ~ $ rm go1.4.2.linux-arm~multiarch-armv7-1.tar.gz 
 
