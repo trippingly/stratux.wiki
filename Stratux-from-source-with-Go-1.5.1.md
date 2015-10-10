@@ -24,15 +24,19 @@ So your RPI2 can find the Go language, you will add it to your path. In Steve's 
 
 `export PATH=$PATH:$HOME/go/bin`
 
-In your home directory, add the line `export GOPATH=~/stratux` to the bottom of the file .bashrc and save that file. (GOPATH is where Golang looks for code to compile.) 
+In your home directory, add the line `export GOPATH=~/stratux` to the bottom of the file .bashrc and save that file. (GOPATH is where Golang looks for code to compile.) "Source" this file, too with `source ~/.bashrc`.
 
 Install some other dependencies:
 
     cd ~/stratux
-    go get github.com/BurntSushi/xgbutil github.com/BurntSushi/xgbutil github.com/codegangsta/cli github.com/llgcode/ps golang.org/x/text golang.org/x/crypto/ssh/terminal
+    go get github.com/BurntSushi/xgbutil github.com/codegangsta/cli 
+    go get github.com/llgcode/ps golang.org/x/text 
+    go get golang.org/x/crypto/ssh/terminal
 
+Try building stratux:
 
-[other dependencies]
+    cd ~/stratux`
+    make
 
 To remove the Golang bootstrap code which you won't need anymore, you can:
 
