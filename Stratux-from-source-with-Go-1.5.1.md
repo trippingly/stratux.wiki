@@ -20,7 +20,7 @@ to install version 1.5.1 instead of 1.5.
 
 In Step 4, feel free to use:
 
-`env GO_TEST_TIMEOUT_SCALE=10 GOROOT_BOOTSTRAP=$HOME/go-linux-arm-bootstrap ./make.bash`
+    env GO_TEST_TIMEOUT_SCALE=10 GOROOT_BOOTSTRAP=$HOME/go-linux-arm-bootstrap ./make.bash
 
 as he suggests. `make.bash` doesn't run all the diagnostic tests that `all.bash` does, and finishes up sooner.
 
