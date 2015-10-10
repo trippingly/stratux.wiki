@@ -24,9 +24,13 @@ So your RPI2 can find the Go language, you will add it to your path. In Steve's 
 
 `export PATH=$PATH:$HOME/go/bin`
 
-To remove the Golang bootstrap code, which you won't need, you can:
+In your home directory, add the line `export GOPATH=~/stratux` to the bottom of the file .bashrc and save that file. (GOPATH is where Golang looks for code to compile.) 
 
-`rm $HOME/go-linux-arm-bootstrap`
+[other dependencies]
+
+To remove the Golang bootstrap code which you won't need anymore, you can:
+
+`rm -r $HOME/go-linux-arm-bootstrap`
 
 
 Next, install Mercurial and clone Stratux as covered in [Steven's page](https://github.com/ssokol/stratux/wiki/Compiling-Stratux-on-the-Raspberry-Pi-2).
