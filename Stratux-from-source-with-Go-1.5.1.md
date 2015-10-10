@@ -28,10 +28,11 @@ In your home directory, add the line `export GOPATH=~/stratux` to the bottom of 
 
 Install some other dependencies:
 
+    sudo apt-get install -y bzr
     cd ~/stratux
     go get github.com/BurntSushi/xgbutil github.com/codegangsta/cli 
     go get github.com/llgcode/ps golang.org/x/text 
-    go get golang.org/x/crypto/ssh/terminal
+    go get golang.org/x/crypto/ssh/terminal github.com/boombuler/barcode
 
 Try building stratux:
 
