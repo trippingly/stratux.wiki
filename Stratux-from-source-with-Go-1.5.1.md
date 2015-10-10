@@ -4,21 +4,25 @@ This is a slight adaptation from Steven Sokol's [great wiki guidance](https://gi
 Note: Pretty much the only differences from Steve Sokol's page are: 1) this installs Golang version 1.5.1 instead of version 1.4.2, and 2) Golang ends up being installed into the user's home directory instead of into /usr/local.
 
 ## Starting configuration
-[Stratux image v0.4r2](https://github.com/cyoung/stratux/releases/tag/v0.4r2) installed on RPi2
+[Stratux image v0.4r2](https://github.com/cyoung/stratux/releases/tag/v0.4r2) has been installed on RPi2
 
-Logged into the RPi2 via an ethernet cable from laptop
+You're logged into the RPi2 via an ethernet cable from laptop
 
-Ran `sudo apt-get update` and `sudo apt-get upgrade`
+You've run `sudo apt-get update` and `sudo apt-get upgrade`
 
 ## Building Golang 1.5.1
 
-Follow Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) with the following small modification: in Step 2, use 
+Follow Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) with the following small modification: in Step 2, use: 
 
 `curl https://storage.googleapis.com/golang/go1.5.1.src.tar.gz | tar xz` 
 
 to install version 1.5.1 instead of 1.5.
 
-In Step 4, feel free to use `env GO_TEST_TIMEOUT_SCALE=10 GOROOT_BOOTSTRAP=$HOME/go-linux-arm-bootstrap ./make.bash` as he suggests. `make.bash` doesn't run all the diagnostic tests that `all.bash` does, and finishes up sooner.
+In Step 4, feel free to use:
+
+`env GO_TEST_TIMEOUT_SCALE=10 GOROOT_BOOTSTRAP=$HOME/go-linux-arm-bootstrap ./make.bash`
+
+as he suggests. `make.bash` doesn't run all the diagnostic tests that `all.bash` does, and finishes up sooner.
 
 
 Cloned Stratux to the RPi2 and installed Mercurial (covered in Steven's wiki)
