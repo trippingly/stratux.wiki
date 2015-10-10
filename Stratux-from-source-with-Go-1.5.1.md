@@ -45,8 +45,3 @@ To remove the Golang bootstrap code which you won't need anymore, you can:
 
 `rm -r $HOME/go-linux-arm-bootstrap`
 
-
-
-
-    
-    pi@raspberrypi ~ $ rm go1.4.2.linux-arm~multiarch-armv7-1.tar.gz 
