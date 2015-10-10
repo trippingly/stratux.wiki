@@ -35,6 +35,9 @@ Install some other dependencies:
     go get github.com/BurntSushi/xgbutil github.com/codegangsta/cli 
     go get github.com/llgcode/ps golang.org/x/text 
     go get golang.org/x/crypto/ssh/terminal github.com/boombuler/barcode
+    mkdir -p $GOPATH/src/code.google.com/p
+    cd $GOPATH/src/code.google.com/p
+    hg clone https://code.google.com/p/freetype-go
 
 Try building stratux:
 
@@ -44,4 +47,3 @@ Try building stratux:
 To remove the Golang bootstrap code which you won't need anymore, you can:
 
 `rm -r $HOME/go-linux-arm-bootstrap`
-
