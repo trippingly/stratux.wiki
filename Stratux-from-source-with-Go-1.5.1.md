@@ -12,7 +12,11 @@ Ran `sudo apt-get update` and `sudo apt-get upgrade`
 
 ## Building Golang 1.5.1
 
-Follow Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) with the following small modification: in Step 2, use `curl https://storage.googleapis.com/golang/go1.5.1.src.tar.gz | tar xz` to install version 1.5.1 instead of 1.5.
+Follow Dave Cheney's [instructions for installing Go 1.5 onto RPi2](http://dave.cheney.net/2015/09/04/building-go-1-5-on-the-raspberry-pi) with the following small modification: in Step 2, use 
+
+`curl https://storage.googleapis.com/golang/go1.5.1.src.tar.gz | tar xz` 
+
+to install version 1.5.1 instead of 1.5.
 
 In Step 4, feel free to use `env GO_TEST_TIMEOUT_SCALE=10 GOROOT_BOOTSTRAP=$HOME/go-linux-arm-bootstrap ./make.bash` as he suggests. `make.bash` doesn't run all the diagnostic tests that `all.bash` does, and finishes up sooner.
 
