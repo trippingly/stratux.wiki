@@ -44,6 +44,16 @@ Try building stratux:
     cd ~/stratux`
     make
 
+Install it:
+
+    sudo make install
+
 To remove the Golang bootstrap code which you won't need anymore, you can:
 
 `rm -r $HOME/go-linux-arm-bootstrap`
+
+To start up Stratux, you can reboot with `sudo shutdown -r 0` or start up a screen with:
+
+    sudo screen /usr/bin/start_uat
+
+Ctrl-a followed by `d` will exit the screen while keeping Stratux running.
